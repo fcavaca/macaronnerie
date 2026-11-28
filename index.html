@@ -382,15 +382,17 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
   background:radial-gradient(closest-side, rgba(0,0,0,.45), transparent);pointer-events:none}
 .title.enter::before{opacity:0;transition:opacity .3s}
 .title.enter .shop *{animation-play-state:paused!important}
-.shop #doorp{cursor:pointer;transform-box:fill-box;transform-origin:0 50%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
-.shop{will-change:transform;transform:translateZ(0);transform-origin:75% 76%}
+/* door first (0–0.42 s), THEN the zoom (from 0.46 s): never both at once, because a door moving inside the
+   zooming picture forces the phone to redraw the whole picture at 3x size on every frame (that was the lag) */
+.shop #doorp{cursor:pointer;transform-box:fill-box;transform-origin:0 50%;transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.shop{will-change:transform;transform:translateZ(0);transform-origin:75% 76%;backface-visibility:hidden}
 .title.enter #doorp{transform:scaleX(.12) skewY(-10deg)}
-.title.enter .shop{transition:transform 1.05s cubic-bezier(.6,0,.4,1) .3s;transform:scale(3.4) translateZ(0)}
-.title.enter{transition:opacity .45s ease-in .95s;opacity:0;pointer-events:none}
+.title.enter .shop{transition:transform .9s cubic-bezier(.6,0,.4,1) .46s;transform:scale(3) translateZ(0)}
+.title.enter{transition:opacity .4s ease-in 1.02s;opacity:0;pointer-events:none}
 .title.enter .tmenu{transition:opacity .25s;opacity:0}
 .title.enter .shop .bob,.title.enter .shop .bulb,.title.enter .shop .lit{animation-play-state:paused}
-.journal.late .node.fresh .perf{animation-delay:1.5s}
-.journal.late .deco.colorin{animation-delay:1.7s}
+.journal.late .node.fresh .perf{animation-delay:1.6s}
+.journal.late .deco.colorin{animation-delay:1.8s}
 .shop .lit{animation:lightOn .7s ease-out backwards, flick 6s ease-in-out infinite}
 @keyframes lightOn{from{opacity:.08}}
 @keyframes flick{0%,100%{opacity:1}46%{opacity:.86}49%{opacity:1}52%{opacity:.92}}
@@ -426,11 +428,20 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
 /* ---------- the map: a travel journal ---------- */
 .mapview{position:relative;z-index:3;min-height:100%}
 .mtop{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:10px;
-  padding:calc(10px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
-  /* solid header: the status bar sits on the same colour as theme-color, so the phone's fade blends in */
-  background:var(--cocoa);box-shadow:0 1px 0 rgba(224,187,114,.18), 0 10px 22px rgba(0,0,0,.35)}
-/* a solid strip behind the phone's status bar on every screen (same colour as theme-color) */
-.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top, 0px);background:var(--sbar, var(--cocoa));z-index:60;pointer-events:none}
+  /* buttons sit 14px under the status bar: below the phone's fade, but not lower */
+  padding:calc(14px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
+  background:var(--cocoa)}
+/* on phones the top bar wears the same paper as the journal page, all the way up under the clock (the phone fades it itself) */
+@media (max-width:600px){
+  .mtop{--tx:var(--mtx,#2c1a16)}
+  .mtop .ibtn,.mtop .pillbtn{color:var(--tx);border-color:color-mix(in srgb, var(--tx) 32%, transparent)}
+  .mtop .ibtn.on{background:color-mix(in srgb, var(--tx) 12%, transparent);border-color:var(--tx)}
+}
+/* home-screen app: the clock is always white there, so a light page gets a soft shade behind it */
+@media (display-mode: standalone) and (max-width:600px){
+  .mtop.light::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top, 0px) + 10px);pointer-events:none;
+    background:linear-gradient(rgba(30,16,10,.42),rgba(30,16,10,0))}
+}
 .mlogo{display:flex;align-items:center;gap:10px;font:400 clamp(20px,5.4vw,28px) var(--script);color:var(--rose);text-shadow:0 2px 0 var(--rose-deep);min-width:0}
 .mlogo svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .mtop .icons{margin-left:auto;align-items:center}
@@ -707,7 +718,6 @@ p{text-wrap:pretty}
 
 <div id="boot" role="status" aria-label="Loading"><div class="stack"><i style="--c:#e85a7c;--d:0s"></i><i style="--c:#a8cf86;--d:.12s"></i><i style="--c:#f7d65a;--d:.24s"></i></div><div><p>Macaronnerie</p><small>warming the ovens…</small></div></div>
 <button class="updbar" id="updbar" hidden>New version · tap to refresh</button>
-<div class="sbar" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="mood" aria-hidden="true"></div>
 <svg id="eiffel" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 0l2 18 3 2-1 2 4 28h-4l1 6h3l7 40h-6l2 8h4l15 56H62c-2-14-6-22-12-22s-10 8-12 22H20l15-56h4l2-8h-6l7-40h3l1-6h-4l4-28-1-2 3-2z"/></svg>
@@ -849,7 +859,7 @@ p{text-wrap:pretty}
 (() => {
 const $ = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 const store = {
   get(k,d){ try{ const v=localStorage.getItem('macaronnerie:'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('macaronnerie:'+k, JSON.stringify(v)); }catch(e){} }
@@ -1928,6 +1938,11 @@ function renderMap(ci,scroll=true){
   mapChap=ci; const c=CHAPS[ci], n=c.to-c.from+1, page=$('page'), fin=ci===CHAPS.length-1;
   page.style.setProperty('--paper',c.paper); page.style.setProperty('--acc',c.acc); page.style.setProperty('--ink',c.ink);
   const bg=patternLayers(c); page.style.backgroundColor=bg.color; page.style.backgroundImage=bg.image; page.style.backgroundSize=bg.size;
+  // the top bar continues the same page up under the phone's clock (phones only, see .mtop CSS)
+  const mt=document.querySelector('.mtop'), phone=matchMedia('(max-width:600px)').matches;
+  mt.style.backgroundColor=phone?bg.color:''; mt.style.backgroundImage=phone?bg.image:''; mt.style.backgroundSize=phone?bg.size:'';
+  mt.style.setProperty('--mtx',c.dark?'#f6eedf':'#2c1a16'); mt.classList.toggle('light',!c.dark);
+  mapTop=phone?bg.color:'#221510'; syncTop();
   page.classList.toggle('dark',!!c.dark); page.dataset.pat=c.pat;
   const W=page.clientWidth||Math.min(560,innerWidth);
   const SP=108, TOP=fin?480:250, BOT=330, lastGap=fin?SP*1.9:SP;
@@ -2009,7 +2024,7 @@ function turnTo(ci){
 function showMap(ci,behindTitle=false){
   if(ci==null) ci=chapOf(playLevel());
   $('page').classList.toggle('late',behindTitle);
-  if(!behindTitle){ $('titleview').hidden=true; setTopColour('#221510'); } $('gameview').hidden=true; $('mapview').hidden=false; document.body.classList.remove('playing','finale');
+  if(!behindTitle) $('titleview').hidden=true; $('gameview').hidden=true; $('mapview').hidden=false; document.body.classList.remove('playing','finale');
   const seen=store.get('seen',0), newChap=seen>0&&chapOf(seen)<chapOf(unlocked)&&ci===chapOf(unlocked);
   renderMap(ci,true); updatePlay(); updateStampCount();
   if(newChap) setTimeout(()=>chapterCelebration(ci-1,ci),behindTitle?1600:350);
@@ -2159,9 +2174,15 @@ function updateTitle(){
   $('tgreet').innerHTML=`${g[0]}<small>${g[1]}</small>`;
   $('tplaysub').textContent=store.get('finished',false)?'The journey is complete':`Order ${L} · ${CHAPS[ci].place}`;
 }
-// the status-bar strip + theme-color follow the screen (night sky on the shop front, cocoa elsewhere)
-function setTopColour(c){ document.documentElement.style.setProperty('--sbar',c);
+// theme-color = the colour at the very top of the screen on show, so the phone's own fade under the clock blends in
+function setTopColour(c){
   let m=document.querySelector('meta[name=theme-color]'); if(!m){ m=document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m); } m.content=c; }
+let mapTop=null;
+function syncTop(){
+  if(!$('titleview').hidden&&!$('titleview').classList.contains('enter')) return setTopColour('#1b1122'); // shop front night sky
+  if(!$('gameview').hidden) return setTopColour('#221510');                                              // cocoa counter
+  setTopColour(mapTop||'#221510');                                                                        // the journal page
+}
 function showTitle(){
   setTopColour('#1b1122');
   $('mapview').hidden=true; $('gameview').hidden=true; document.body.classList.remove('playing','finale');
@@ -2175,8 +2196,11 @@ function enterShop(){
   // build the map now, hidden behind the shop, so nothing heavy happens during the zoom
   showMap(undefined,true);
   const t=$('titleview');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('enter')));
-  setTimeout(()=>{ t.hidden=true; t.classList.remove('enter'); $('page').classList.remove('late'); entering=false; setTopColour('#221510'); },reduced?50:1450);
+  // give the phone ~3 frames to draw the map behind the shop BEFORE anything moves, so that work isn't done mid-zoom
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(()=>{
+    t.classList.add('enter');
+    setTimeout(()=>{ t.hidden=true; t.classList.remove('enter'); $('page').classList.remove('late'); entering=false; syncTop(); },reduced?50:1460);
+  }),60)));
 }
 $('tplay').onclick=enterShop;
 $('tsvg').addEventListener('click',e=>{ if(e.target.closest('#doorp')) enterShop(); });
