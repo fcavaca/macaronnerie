@@ -10,6 +10,8 @@ A cozy sorting puzzle about macarons. Tap a tube to lift the macarons on top, th
 - A one-macaron plate when you are stuck (none on every 100th order)
 - Stars, records, 28 stamps to collect, a daily special and plenty of secrets
 - A grand finale on order 1000
-- Progress is saved in your browser
+- Settings: music and sound volume, vibration, how to play, about
+- Add it to your home screen: it opens full screen and works offline
+- Progress is saved on your device. Move it to another phone or computer with a save code (no account, no personal data)
 
 Made with Claude as a side project for the AI in Accounting course.

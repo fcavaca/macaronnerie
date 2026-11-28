@@ -1,10 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
 <meta name="description" content="Macaronnerie: a cozy macaron sorting puzzle. Travel a journal of 17 cities and 1000 orders, from Paris to Versailles.">
 <meta name="theme-color" content="#221510">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Macaronnerie">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Macaronnerie">
+<meta property="og:description" content="A cozy macaron sorting puzzle. 1000 orders, 17 cities, from Paris to Versailles.">
+<meta property="og:url" content="https://fcavaca.github.io/macaronnerie/">
+<meta property="og:image" content="https://fcavaca.github.io/macaronnerie/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Macaronnerie</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,7 +253,7 @@ body.rainbow .tube:nth-child(3n) .mac{animation-delay:-1.2s}
 .btn.ghostb{background:transparent;color:var(--berry);box-shadow:inset 0 0 0 1.5px var(--berry)}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
-.card{width:min(100%,560px);background:var(--cream);color:var(--berry);border-radius:6px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:lid .45s cubic-bezier(.2,.9,.3,1.2)}
+.card{box-sizing:border-box;width:min(100%,560px);background:var(--cream);color:var(--berry);border-radius:6px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:lid .45s cubic-bezier(.2,.9,.3,1.2)}
 .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
 .card h2{font-family:var(--script);font-weight:400;font-size:30px;margin:0;color:var(--rose-deep)}
 .card .sub{font-size:13px;opacity:.7}
@@ -317,9 +332,7 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
 @media (max-width:600px){ .lamps{display:none} }
 @media (max-width:460px){
   h1{font-size:25px;gap:8px} .word{transform:rotate(-3deg)}
-  .mlogo span{display:none}
-  #homebtn span{display:none}
-  .chalk .stats{font-size:15px}
+  .mlogo span{display:none}  .chalk .stats{font-size:15px}
 }
 .citytag{align-self:center;display:flex;align-items:center;gap:10px;background:#f4e8d2;color:#2c1a16;padding:6px 10px 6px 8px;border-radius:4px;transform:rotate(-1.2deg);
   box-shadow:0 6px 14px rgba(0,0,0,.35);max-width:100%;box-sizing:border-box;position:relative;z-index:2}
@@ -604,6 +617,40 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
 .help h3{font:400 18px var(--script);margin:6px 0 -6px;color:var(--rose-deep)}
 .rowbtns{display:flex;gap:10px;flex-wrap:wrap}
 .btn.danger{background:#b3263f}
+/* phone: no pull-to-refresh, no double-tap zoom, no accidental text selection */
+html,body{overscroll-behavior:none}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* loading screen */
+#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;gap:18px;background:var(--cocoa);transition:opacity .5s, visibility .5s}
+#boot.gone{opacity:0;visibility:hidden}
+#boot .stack{display:flex;flex-direction:column;align-items:center;gap:4px}
+#boot .stack i{display:block;width:58px;height:20px;border-radius:50%/60%;background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);animation:bootHop 1.1s cubic-bezier(.4,0,.3,1) infinite;animation-delay:var(--d)}
+@keyframes bootHop{0%,60%,100%{transform:none}30%{transform:translateY(-10px) scale(1.04,.94)}}
+#boot p{margin:0;font:400 22px var(--script),Georgia,serif;color:var(--rose);letter-spacing:.02em}
+#boot small{display:block;text-align:center;font:500 12px system-ui,sans-serif;color:var(--cream-dim);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
+/* settings */
+.set{display:flex;flex-direction:column;gap:2px}
+.srow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 14px;padding:12px 2px;border-bottom:1px dashed rgba(59,22,34,.16)}
+.srow b{font-size:14px;font-weight:600}
+.srow small{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.srow input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--rose-deep);height:28px;margin:0}
+.srow .val{font:600 12px var(--sans);font-variant-numeric:tabular-nums;opacity:.7;min-width:3ch;text-align:right}
+.sw{position:relative;width:48px;height:28px;border-radius:14px;border:0;background:rgba(59,22,34,.18);cursor:pointer;transition:background .25s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true]{background:var(--rose-deep)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.sw:focus-visible,.slink:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
+.slink{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 2px;border:0;border-bottom:1px dashed rgba(59,22,34,.16);background:none;color:inherit;font:600 14px var(--sans);text-align:left;cursor:pointer}
+.slink::after{content:"›";font:400 22px/1 var(--sans);opacity:.5;transition:transform .2s}
+.slink:hover::after{transform:translateX(3px)}
+.sver{text-align:center;font-size:12px;opacity:.55;margin-top:8px}
+.code{width:100%;box-sizing:border-box;min-height:84px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(59,22,34,.2);background:#fff;color:var(--berry);font:500 12px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;resize:vertical}
+.about p{margin:0;line-height:1.55;font-size:14px}
+.about h3{font:400 18px var(--script);margin:6px 0 -6px;color:var(--rose-deep)}
+/* "new version" banner */
+.updbar{white-space:nowrap;position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:90;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:22px;border:0;background:var(--rose);color:var(--berry);font:600 13px var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.updbar.show{transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){
   .mac,.ltr,.swash path{transition:none;animation:none!important}
   .swash path{stroke-dashoffset:0}
@@ -611,6 +658,8 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
 }
 </style>
 
+<div id="boot" role="status" aria-label="Loading"><div class="stack"><i style="--c:#e85a7c;--d:0s"></i><i style="--c:#a8cf86;--d:.12s"></i><i style="--c:#f7d65a;--d:.24s"></i></div><div><p>Macaronnerie</p><small>warming the ovens…</small></div></div>
+<button class="updbar" id="updbar" hidden>New version · tap to refresh</button>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="mood" aria-hidden="true"></div>
 <svg id="eiffel" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 0l2 18 3 2-1 2 4 28h-4l1 6h3l7 40h-6l2 8h4l15 56H62c-2-14-6-22-12-22s-10 8-12 22H20l15-56h4l2-8h-6l7-40h3l1-6h-4l4-28-1-2 3-2z"/></svg>
@@ -669,6 +718,7 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
       <button class="tbtn" id="tstamps"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>tampons</button>
       <button class="ibtn musicb" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" class="musicic"></svg></button>
       <button class="ibtn soundb" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" class="soundic"></svg></button>
+      <button class="ibtn setb" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </div>
 </div>
@@ -677,11 +727,10 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
   <div class="mtop">
     <div class="mlogo" id="mlogo"></div>
     <div class="icons">
-      <button class="pillbtn" id="homebtn" title="Back to the shop"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/><path d="M4 8h16" stroke-dasharray="2 2"/></svg><span>Boutique</span></button>
       <button class="pillbtn" id="dailybtn" title="Today's special"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Today</button>
       <button class="ibtn musicb" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" class="musicic"></svg></button>
       <button class="ibtn soundb" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" class="soundic"></svg></button>
-      <button class="ibtn" id="helpbtn" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+      <button class="ibtn setb" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </div>
   <div class="chapbar"><div class="chaplabel">
@@ -750,6 +799,7 @@ body.finale .counter{box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 2px r
 (() => {
 const $ = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const APP_VERSION = '1.1';
 const store = {
   get(k,d){ try{ const v=localStorage.getItem('macaronnerie:'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('macaronnerie:'+k, JSON.stringify(v)); }catch(e){} }
@@ -865,17 +915,17 @@ $('boxicon').outerHTML=logoSVG(true,'badge-icon');
 
 // =================== sound ===================
 const sfx={
-  ctx:null, muted:store.get('muted',false),
+  ctx:null, muted:store.get('muted',false), vol:store.get('sfxVol',80)/100,
   init(){ if(!this.ctx){ try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ this.ctx=null; } } if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume().catch(()=>{}); },
   tone(f,d=.12,type='sine',v=.12,when=0,f2=null){
-    if(this.muted||!this.ctx) return; const c=this.ctx,t=c.currentTime+when;
+    if(this.muted||!this.ctx||this.vol<=0) return; const c=this.ctx,t=c.currentTime+when; v=Math.max(.0002,v*this.vol);
     const o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
     if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
     g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t+d+.03);
   },
   noise(d=.08,v=.1,when=0,freq=1200){
-    if(this.muted||!this.ctx) return; const c=this.ctx,t=c.currentTime+when;
+    if(this.muted||!this.ctx||this.vol<=0) return; const c=this.ctx,t=c.currentTime+when; v*=this.vol;
     const buf=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*d)),c.sampleRate), ch=buf.getChannelData(0);
     for(let i=0;i<ch.length;i++) ch[i]=(Math.random()*2-1)*(1-i/ch.length);
     const s=c.createBufferSource(); s.buffer=buf; const fl=c.createBiquadFilter(); fl.type='bandpass'; fl.frequency.value=freq; fl.Q.value=.8;
@@ -904,16 +954,18 @@ const MEL=[ // eighth notes; 0 = hold, null = rest
   [69,72,77,0,81,0,77,72],[74,77,74,69,65,0,67,69],[70,0,74,0,72,70,67,70],[72,0,76,0,77,0,null,null]];
 const COUNTER=[[null,null,65,null,null,null,64,null],[null,null,62,null,null,null,60,null],[null,null,62,null,null,null,67,null],[null,null,64,null,null,null,58,null]];
 const music={
-  on:store.get('music',true), gain:null, timer:null, step:0, next:0, bpm:118, nb:null,
+  on:store.get('music',true), vol:store.get('musicVol',70)/100, gain:null, timer:null, step:0, next:0, bpm:118, nb:null,
+  level(){ return .5*this.vol/.7; }, // 70% = the original mix
+  setVol(p){ this.vol=p/100; store.set('musicVol',p); if(this.gain&&sfx.ctx&&this.timer) this.gain.gain.setTargetAtTime(this.level(),sfx.ctx.currentTime,.08); },
   start(){
     if(!this.on||!sfx.ctx||this.timer||document.hidden) return; const c=sfx.ctx;
     if(!this.gain){ this.gain=c.createGain(); this.gain.gain.value=0; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3400; this.gain.connect(lp).connect(c.destination);
       const len=Math.floor(c.sampleRate*.06); this.nb=c.createBuffer(1,len,c.sampleRate); const ch=this.nb.getChannelData(0); for(let i=0;i<len;i++) ch[i]=Math.random()*2-1; }
-    this.gain.gain.cancelScheduledValues(c.currentTime); this.gain.gain.setTargetAtTime(.5,c.currentTime,.5);
+    this.gain.gain.cancelScheduledValues(c.currentTime); this.gain.gain.setTargetAtTime(this.level(),c.currentTime,.5);
     this.next=c.currentTime+.1; this.timer=setInterval(()=>this.tick(),25);
   },
   stop(){ if(this.timer){ clearInterval(this.timer); this.timer=null; } if(this.gain&&sfx.ctx) this.gain.gain.setTargetAtTime(0,sfx.ctx.currentTime,.12); },
-  duck(sec){ if(!this.gain||!sfx.ctx) return; const t=sfx.ctx.currentTime; this.gain.gain.setTargetAtTime(.12,t,.08); this.gain.gain.setTargetAtTime(.5,t+sec,.6); },
+  duck(sec){ if(!this.gain||!sfx.ctx) return; const t=sfx.ctx.currentTime; this.gain.gain.setTargetAtTime(this.level()*.24,t,.08); this.gain.gain.setTargetAtTime(this.level(),t+sec,.6); },
   tick(){ const c=sfx.ctx, spb=60/this.bpm/2; while(this.next<c.currentTime+.15){ this.play(this.step,this.next,spb); this.next+=spb; this.step=(this.step+1)%128; } },
   note(m,t,d,type,v,vib){
     const c=sfx.ctx, f=440*Math.pow(2,(m-69)/12), o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
@@ -947,16 +999,21 @@ function setMusicIcon(){
   document.querySelectorAll('.musicic').forEach(s=>s.innerHTML=ic);
   document.querySelectorAll('.musicb').forEach(b=>{ b.classList.toggle('on',music.on); b.setAttribute('aria-pressed',String(music.on)); });
 }
-function toggleMusic(){ music.on=!music.on; store.set('music',music.on); sfx.init(); if(music.on) music.start(); else music.stop(); setMusicIcon(); }
+function toggleMusic(){ music.on=!music.on; store.set('music',music.on); sfx.init(); if(music.on) music.start(); else music.stop(); setMusicIcon(); syncSettings(); }
 setMusicIcon();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) music.stop(); else music.start(); });
-const buzz=ms=>{ try{ if(navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(ms); }catch(e){} };
+let vibOn=store.get('vibrate',true);
+const buzz=ms=>{ try{ if(vibOn && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(ms); }catch(e){} };
 function setSoundIcon(){
   const ic=sfx.muted?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>';
   document.querySelectorAll('.soundic').forEach(s=>s.innerHTML=ic);
   document.querySelectorAll('.soundb').forEach(b=>{ b.classList.toggle('on',!sfx.muted); b.setAttribute('aria-pressed',String(!sfx.muted)); });
 }
-function toggleSound(){ sfx.muted=!sfx.muted; store.set('muted',sfx.muted); setSoundIcon(); sfx.init(); if(!sfx.muted) sfx.pop(3); }
+function toggleSound(){ sfx.muted=!sfx.muted; store.set('muted',sfx.muted); setSoundIcon(); sfx.init(); if(!sfx.muted) sfx.pop(3); syncSettings(); }
+// keeps an open Settings sheet in step with the quick music/sound buttons
+function syncSettings(){ const b=$('sheetbody'); if(!b||$('sheet').hidden) return;
+  const m=b.querySelector('[data-sw=music]'), s=b.querySelector('[data-sw=sfx]');
+  if(m) m.setAttribute('aria-checked',String(music.on)); if(s) s.setAttribute('aria-checked',String(!sfx.muted)); }
 document.querySelectorAll('.soundb').forEach(b=>b.onclick=toggleSound);
 setSoundIcon();
 addEventListener('pointerdown',()=>{ sfx.init(); music.start(); },{capture:true});
@@ -1510,7 +1567,13 @@ const KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRigh
 let keys=[], typed='', parisOn=false;
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!$('gameview').hidden){ e.preventDefault(); $('undo').click(); return; }
-  if(e.key==='Escape'){ if(!$('sheet').hidden){ closeSheet(); return; } if(!$('stampspanel').hidden){ $('stampspanel').hidden=true; return; } if(S&&S.sel>=0){ lift(S.sel,false); S.sel=-1; } return; }  resetIdle(true);
+  if(e.key==='Escape'){ if(!$('sheet').hidden){ closeSheet(); return; } if(!$('stampspanel').hidden){ $('stampspanel').hidden=true; return; } if(S&&S.sel>=0){ lift(S.sel,false); S.sel=-1; return; } if(!$('gameview').hidden&&$('overlay').hidden) openSheet('leave'); return; }  resetIdle(true);
+  if(e.key==='Enter'&&!$('titleview').hidden&&!entering&&$('sheet').hidden){ e.preventDefault(); enterShop(); return; }
+  // arrow keys hop between tubes (Enter / Space taps the focused one)
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown')&&!$('gameview').hidden&&$('sheet').hidden&&$('overlay').hidden){
+    const all=[...document.querySelectorAll('#board .tube, #platerow .plate')]; if(all.length){ e.preventDefault();
+      const cur=all.indexOf(document.activeElement), d=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:1;
+      all[cur<0?0:(cur+d+all.length)%all.length].focus(); } }
   keys.push(e.key.length===1?e.key.toLowerCase():e.key); keys=keys.slice(-10);
   if(keys.join(',')===KONAMI.join(',')){ keys=[]; toggleRainbow(); return; }
   if(e.key.length===1&&/[a-zà-ü]/i.test(e.key)){ typed=(typed+e.key.toLowerCase()).slice(-12); checkWords(); }
@@ -1584,12 +1647,62 @@ const SHEETS={
       <h3>Secrets</h3><p>The shop has a few. The stamp card has clues. Double-tap a full tube for a flavour fact.</p>
     </div>`;
   },
+  leave(){
+    return `<div class="empty">Your journal, stars and stamps are saved. This order will start fresh next time.</div>
+      <div class="rowbtns"><button class="btn" data-act="keep">Keep playing</button><button class="btn ghostb" data-act="do-leave">Leave the order</button></div>`;
+  },
   reset(){
     return `<div class="empty">This clears your orders, stars, records and stamps on this device. Music and sound settings stay.</div>
-      <div class="rowbtns"><button class="btn danger" data-act="do-reset">Reset everything</button><button class="btn ghostb" data-act="records">Cancel</button></div>`;
+      <div class="rowbtns"><button class="btn danger" data-act="do-reset">Reset everything</button><button class="btn ghostb" data-act="settings">Cancel</button></div>`;
+  },
+  settings(){
+    const sw=(k,on,label)=>`<button class="sw" role="switch" data-sw="${k}" aria-checked="${on}" aria-label="${label}"></button>`;
+    const rg=(k,v,label)=>`<input type="range" min="0" max="100" step="5" value="${v}" data-rg="${k}" aria-label="${label}">`;
+    return `<div class="set">
+      <div class="srow"><div><b>Music</b><small>The café tune in the background</small></div>${sw('music',music.on,'Music')}${rg('music',Math.round(music.vol*100),'Music volume')}</div>
+      <div class="srow"><div><b>Sound effects</b><small>Pops, drops, chimes and fanfares</small></div>${sw('sfx',!sfx.muted,'Sound effects')}${rg('sfx',Math.round(sfx.vol*100),'Sound effects volume')}</div>
+      <div class="srow"><div><b>Vibration</b><small>A little buzz on big moments (Android)</small></div>${sw('vib',vibOn,'Vibration')}</div>
+      <button class="slink" data-act="help">How to play</button>
+      <button class="slink" data-act="transfer">Move my progress to another device</button>
+      <button class="slink" data-act="about">About Macaronnerie</button>
+      <button class="slink" data-act="reset">Reset progress</button>
+      <div class="sver">Macaronnerie v${APP_VERSION}</div>
+    </div>`;
+  },
+  transfer(){
+    return `<div class="about" style="display:flex;flex-direction:column;gap:12px">
+      <p>Your journal lives on this device only. There is no account, no email and nothing about you is sent anywhere.</p>
+      <h3>Take it with you</h3><p>Copy this save code and paste it on your other phone or computer, under Settings → Move my progress.</p>
+      <textarea class="code" id="saveout" readonly>${makeSaveCode()}</textarea>
+      <div class="rowbtns"><button class="btn" data-act="copy-code">Copy code</button></div>
+      <h3>Bring it here</h3><p>Paste a code from another device. This replaces the journal on this device.</p>
+      <textarea class="code" id="savein" placeholder="Paste your save code" spellcheck="false" autocomplete="off"></textarea>
+      <div class="rowbtns"><button class="btn" data-act="load-code">Load this code</button><button class="btn ghostb" data-act="settings">Back</button></div>
+    </div>`;
+  },
+  about(){
+    return `<div class="about" style="display:flex;flex-direction:column;gap:12px">
+      <p>A cozy macaron sorting puzzle: 1000 orders across a travel journal of 17 cities, from Paris to Versailles.</p>
+      <h3>Music & sound</h3><p>The café tune and every sound effect are original, composed in code for this game and played live by your browser. Free to use, no samples, no licence needed.</p>
+      <h3>Fonts</h3><p>Shrikhand, Instrument Sans, Instrument Serif and Caveat, all from Google Fonts under the SIL Open Font License.</p>
+      <h3>Privacy</h3><p>No account, no ads, no tracking. Progress is saved only on this device.</p>
+      <h3>Made by</h3><p>fcavaca, built with Claude. Version ${APP_VERSION}.</p>
+      <div class="rowbtns"><button class="btn ghostb" data-act="settings">Back</button></div>
+    </div>`;
   }
 };
-const STITLES={records:'Records',help:'How to play',reset:'Reset progress'};
+const STITLES={leave:'Leave this order?',records:'Records',help:'How to play',reset:'Reset progress',settings:'Settings',transfer:'Move my progress',about:'About'};
+// ---- save code: every progress key, packed into one copyable line (no personal data) ----
+const SAVE_SKIP=['music','muted','musicVol','sfxVol','vibrate'];
+function progressKeys(){ const ks=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('macaronnerie:')&&!SAVE_SKIP.includes(k.slice(13))) ks.push(k); } }catch(e){} return ks; }
+function makeSaveCode(){ const o={}; progressKeys().forEach(k=>o[k.slice(13)]=localStorage.getItem(k));
+  return 'MAC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
+function loadSaveCode(txt){
+  const s=(txt||'').trim().replace(/\s+/g,''); if(!s.startsWith('MAC1-')) throw new Error('not ours');
+  const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))); if(!o||typeof o!=='object') throw new Error('bad');
+  progressKeys().forEach(k=>localStorage.removeItem(k));
+  Object.entries(o).forEach(([k,v])=>{ if(typeof v==='string'&&!SAVE_SKIP.includes(k)) localStorage.setItem('macaronnerie:'+k,v); });
+}
 function openSheet(v){
   $('sheettitle').textContent=STITLES[v]; $('sheetbody').innerHTML=SHEETS[v](); $('sheet').hidden=false; $('sheetbody').scrollTop=0;
   sfx.tone(520,.08,'sine',.07,0,760); setTimeout(()=>$('sheetclose').focus(),30);
@@ -1598,7 +1711,20 @@ function openSheet(v){
 function closeSheet(){ $('sheet').hidden=true; sfx.tone(700,.07,'sine',.06,0,480); }
 $('sheetclose').onclick=closeSheet;
 $('sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') return closeSheet(); const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
-  if(a==='do-reset') resetAll(); else if(SHEETS[a]) openSheet(a); });
+  if(a==='do-reset') resetAll();
+  else if(a==='keep') closeSheet();
+  else if(a==='do-leave'){ $('sheet').hidden=true; $('mapbtn').click(); }
+  else if(a==='copy-code'){ const t=$('saveout'); t.select(); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Save code copied.')).catch(()=>{ try{ document.execCommand('copy'); toast('Save code copied.'); }catch(e){ toast('Select the code and copy it.'); } }); }
+  else if(a==='load-code'){ try{ loadSaveCode($('savein').value); toast('Journal loaded. Bon retour !'); setTimeout(()=>location.reload(),900); }catch(e){ sfx.nope(); toast('That code doesn’t look right. Copy the whole line.'); } }
+  else if(SHEETS[a]) openSheet(a); });
+$('sheet').addEventListener('click',e=>{ const s=e.target.closest('.sw'); if(!s) return; const k=s.dataset.sw;
+  if(k==='music') toggleMusic(); else if(k==='sfx') toggleSound();
+  else if(k==='vib'){ vibOn=!vibOn; store.set('vibrate',vibOn); s.setAttribute('aria-checked',String(vibOn)); if(vibOn) buzz(40); } });
+$('sheet').addEventListener('input',e=>{ const r=e.target.closest('[data-rg]'); if(!r) return; const p=+r.value;
+  if(r.dataset.rg==='music'){ music.setVol(p); if(p>0&&!music.on) toggleMusic(); }
+  else { sfx.vol=p/100; store.set('sfxVol',p); if(p>0&&sfx.muted) toggleSound(); } });
+$('sheet').addEventListener('change',e=>{ if(e.target.dataset.rg==='sfx') sfx.pop(4); });
+document.querySelectorAll('.setb').forEach(b=>b.onclick=()=>openSheet('settings'));
 function resetAll(){
   try{ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('macaronnerie:')&&k!=='macaronnerie:music'&&k!=='macaronnerie:muted') ks.push(k); } ks.forEach(k=>localStorage.removeItem(k)); }catch(e){}
   stamps={}; unlocked=1; $('sheet').hidden=true; updateStampCount(); showMap(0); toast('Fresh start. Your journal is blank again.');
@@ -1834,7 +1960,14 @@ function showGame(){
   $('titleview').hidden=true; $('mapview').hidden=true; $('gameview').hidden=false; document.body.classList.add('playing');
   const fin=S&&S.mode==='order'&&S.level===MAXL; document.body.classList.toggle('finale',!!fin); $('finalebanner').hidden=!fin;
   scrollTo({top:0,behavior:'instant'});
+  armBack();
 }
+// phone back button mid-order: ask first instead of leaving the page
+let backArmed=false;
+function armBack(){ if(backArmed) return; try{ history.pushState({mac:1},''); backArmed=true; }catch(e){} }
+addEventListener('popstate',()=>{ backArmed=false;
+  if(!$('gameview').hidden){ if($('sheet').hidden) openSheet('leave'); armBack(); }
+  else if(!$('sheet').hidden){ closeSheet(); armBack(); } });
 $('page').addEventListener('click',e=>{
   const t=e.target.closest('[data-ch]'); if(t){ turnTo(+t.dataset.ch); return; }
   const nd=e.target.closest('.node'); if(!nd) return; const L=+nd.dataset.l;
@@ -1846,7 +1979,6 @@ $('chnext').onclick=()=>turnTo(mapChap+1);
 $('playbtn').onclick=()=>{ sfx.pop(2); load(playLevel()); };
 $('recbtn').onclick=()=>openSheet('records');
 $('stampsbtn').onclick=openStamps;
-$('helpbtn').onclick=()=>openSheet('help');
 $('dailybtn').onclick=loadDaily;
 
 // =================== chapter complete: a postcard ===================
@@ -1981,7 +2113,6 @@ function enterShop(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('enter')));
   setTimeout(()=>{ t.hidden=true; t.classList.remove('enter'); $('page').classList.remove('late'); entering=false; },reduced?50:1450);
 }
-$('homebtn').onclick=()=>{ sfx.tone(700,.07,'sine',.06,0,480); showTitle(); };
 $('tplay').onclick=enterShop;
 $('tsvg').addEventListener('click',e=>{ if(e.target.closest('#doorp')) enterShop(); });
 $('trec').onclick=()=>openSheet('records');
@@ -2005,7 +2136,19 @@ function start(data){
   else { buildShop(); showTitle(); }
   if(data&&data.view==='game') buildShop();
   resetIdle(); if(month===11) setTimeout(()=>toast('Joyeux Noël season: the logo got a hat.'),2600);
+  hideBoot();
 }
+function hideBoot(){ const b=$('boot'); if(b&&!b.classList.contains('gone')){ b.classList.add('gone'); setTimeout(()=>b.remove(),700); } }
+setTimeout(hideBoot,6000); // never stay stuck on the loading screen
+// GitHub Pages only: work offline, and tell players when a new version is uploaded
+const onWeb=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+if(onWeb&&'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+function checkUpdate(){ if(!onWeb||!navigator.onLine) return;
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.version&&j.version!==APP_VERSION){ const u=$('updbar'); u.hidden=false; requestAnimationFrame(()=>u.classList.add('show')); }
+  }).catch(()=>{}); }
+$('updbar').onclick=()=>location.reload();
+checkUpdate(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkUpdate(); });
 const go=()=>hot?.ready?hot.ready(start):start(hot?.data??{});
 if(document.fonts?.ready) document.fonts.ready.then(go); else go();
 })();
